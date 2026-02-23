@@ -86,12 +86,15 @@ function creaCard (name, role, email, img) {
   let cardBody = document.createElement("div")
 
   let cardName = document.createElement("h5")
+  cardName.classList.add("card-name")
   cardName.innerText = name
 
   let cardRole = document.createElement("p")
+  cardRole.classList.add("card-role")
   cardRole.innerText = role
 
   let cardEmail = document.createElement("p")
+  cardEmail.classList.add("card-email")
   cardEmail.innerText = email
 
   cardBody.appendChild(cardName)
@@ -111,3 +114,5 @@ for(let i = 0; i < teamMembers.length; i++) {
 
   creaCard(member.name, member.role, member.email, member.img)
 }
+
+//BONUS -> form
