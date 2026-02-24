@@ -43,7 +43,7 @@ Dato un array di oggetti rappresentante un team di un’azienda, creare una pagi
  Bonus
 
 Rendere l’esercizio responsive, mandando a capo le card
-Aggiungere un form di aggiunta membri che permetta di visualizzare il nuovo membro sulla pagina (usate una foto qualunque)
+Aggiungere un form di aggiunta membri che permetta di visualizzare il nuovo membro sulla pagina
 */
 
 /*
@@ -84,6 +84,7 @@ function creaCard (name, role, email, img) {
   cardImage.appendChild(memberImage)
 
   let cardBody = document.createElement("div")
+  cardBody.classList.add("card-body")
 
   let cardName = document.createElement("h5")
   cardName.classList.add("card-name")
@@ -116,3 +117,42 @@ for(let i = 0; i < teamMembers.length; i++) {
 }
 
 //BONUS -> form
+
+/*
+1) prendo dal DOM il form e tutti gli input salvandoli in variabili
+2) definisco la funzione per l'evento submit sul form, aggiungo preventDefault() e leggo i valori degli input 
+3) creo un nuovo oggetto membro al quale passo i valori degli input
+4) aggiungo il nuovo oggetto all'array teamMembers per aggiornare i dati
+5) chiamo la funzione creaCard, passando come parametri i dati del nuovo oggetto 
+*/
+
+const form = document.querySelector("form")
+
+let newName = document.getElementById("new-name")
+let newRole = document.getElementById("new-role")
+let newEmail = document.getElementById("new-email")
+let newImage = document.getElementById("image")
+
+form.addEventListener('submit', 
+  function newMember (e) {
+    e.preventDefault()
+
+    let nameForm = newName.value 
+    let roleForm = newRole.value
+    let emailForm = newEmail.value
+    let imageForm = newImage.value
+
+    const newObject = {
+      name: nameForm,
+      role: roleForm,
+      email: emailForm,
+      img: imageForm
+    }
+
+    teamMembers.push(newObject)
+
+    creaCard(newObject.name, newObject.role, newObject.email, newObject.img)
+
+    form.reset()
+  }
+)
